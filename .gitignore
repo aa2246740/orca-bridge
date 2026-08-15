@@ -1,0 +1,18 @@
+.wrangler/
+.dev.vars
+relay/.dev.vars
+relay/.wrangler/
+relay/wrangler.jsonc
+*.pyc
+__pycache__/
+.DS_Store
+.env
+*.token
+edith-url.txt
+agent.env
+
+# leftover local notes / experiments — not the public plugin
+docs/grok-bot.md
+docs/orca-bot-bridge.md
+hooks/
+scripts/notify-hermes.sh

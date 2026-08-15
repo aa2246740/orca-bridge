@@ -1,0 +1,10 @@
+{
+  "mcpServers": {
+    "orca-bridge": {
+      "command": "python3",
+      "args": ["${GROK_PLUGIN_ROOT}/bin/orca-mcp.py"],
+      "startup_timeout_sec": 15,
+      "tool_timeout_sec": 60
+    }
+  }
+}

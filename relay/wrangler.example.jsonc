@@ -1,0 +1,11 @@
+{
+  "name": "orca-bridge",
+  "main": "src/index.js",
+  "compatibility_date": "2026-08-14",
+  "workers_dev": true,
+  "observability": { "enabled": true },
+  "durable_objects": {
+    "bindings": [{ "name": "BRIDGE", "class_name": "OrcaBridge" }]
+  },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["OrcaBridge"] }]
+}
