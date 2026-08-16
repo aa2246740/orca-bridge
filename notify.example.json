@@ -1,0 +1,17 @@
+{
+  "channel": "linear",
+  "pollSec": 15,
+  "linear": {
+    "team": "OOP",
+    "teamId": "",
+    "workspace": "",
+    "project": "bot-inbox",
+    "projectId": "",
+    "state": "Backlog",
+    "priority": "low"
+  },
+  "slack": {
+    "webhook": "",
+    "channel": ""
+  }
+}

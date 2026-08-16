@@ -16,7 +16,7 @@ from typing import Any, Iterator
 
 PROTOCOL_VERSION = "2024-11-05"
 SERVER_NAME = "orca-bridge"
-SERVER_VERSION = "0.3.4"
+SERVER_VERSION = "0.3.5"
 ORCA = os.environ.get("ORCA_CLI_COMMAND") or "orca"
 READ_DEFAULT_LIMIT = 200
 READ_MAX_LIMIT = 2000

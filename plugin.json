@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "orca-bridge",
-  "version": "0.3.4",
+  "version": "0.3.5",
   "description": "Steer Orca from chat. Pane done/working comes from orca_ps (Orca worktree ps), not per-agent hooks. orca_read is a screen buffer, not a transcript.",
   "author": {
     "name": "wu"

@@ -14,6 +14,8 @@ Orca already tracks every pane. `orca_ps` is that snapshot: `state` (`working` /
 
 You decide what to watch and when to call again. The tools do not push and do not wait for you.
 
+If this turn was started by a Linear issue or Slack message whose title/text begins with `[orca]`, that is only a doorbell. Do not implement the Linear ticket. Read the project name after `[orca]`, call `orca_ps` with that `query`, then `orca_inbox` if you need the leftover pull file. Report what the pane/gate is doing.
+
 ## Steps
 
 1. Find the pane. If the user named a project, `orca_ps` with `query` set to that name. Otherwise `orca_ps` with no args. Match `displayName`, `repo`, `worktreeId`, `unread`, `agents` via `panes[]`.

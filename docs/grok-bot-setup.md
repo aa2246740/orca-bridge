@@ -79,9 +79,17 @@ npx wrangler login
        -d '{"jsonrpc":"2.0","id":1,"method":"initialize","params":{"protocolVersion":"2024-11-05","capabilities":{},"clientInfo":{"name":"setup","version":"0"}}}'
    应为 200，body 里 serverInfo.name 是 orca-bridge。
    再对同一 URL 调 tools/call orca_ps。若 Mac relay 日志出现 1010，告诉我需要自己的域名绑到这个 Worker；不要改用别人的域名。
-10. 最后只告诉我：Worker 的 origin（不含 token）、Grok Bot 要填的文件路径（~/.config/orca-bridge/edith-url.txt）、以及「打开 Grok Bot → Add MCP server → 把该文件整行贴成 URL」。
+10. 告诉我：Worker 的 origin（不含 token）、Grok Bot 要填的文件路径（~/.config/orca-bridge/edith-url.txt）、以及「打开 Grok Bot → Add MCP server → 把该文件整行贴成 URL」。
+11. 完成通知（门铃，不改 Worker）：跑 `scripts/setup-notify.sh`。
+    Slack 和 Linear 只选一个，不要两个都配。这个 plugin 的 Grok Bot 路径默认 Linear。
+    选 Linear 时必须落到 inbox 项目（默认名 bot-inbox，没有就建）。
+    那是门铃箱，不是开发板；不要把票丢在 team 根上。
+    向导写 ~/.config/orca-bridge/notify.json 并装 launchd
+    `dev.orca.orca-bridge-notify`。不要改 ~/.orca/agent-hooks。
+    对照 docs/grok-bot-notify.md：Linear 挂 Issue created；
+    Slack 挂指定频道的新消息。过滤标题/正文以 `[orca]` 开头。
 
-做完停。我自己去 Grok Bot 粘贴，并说「帮我看一下 xxx 项目进度」做最终验收。
+做完停。我自己去 Grok Bot 粘贴 MCP URL，挂上选中的 Linear/Slack 监听，并说「帮我看一下 xxx 项目进度」做最终验收。
 ````
 
 ---
@@ -102,8 +110,8 @@ npx wrangler login
 
 ## 本机常驻
 
-- 安装：`scripts/install-mac-relay.sh`
-- 重载：`scripts/reload-mac-relay.sh`（先起新进程再切）
+- MCP relay：`scripts/install-mac-relay.sh` / `scripts/reload-mac-relay.sh`（先起新进程再切）
+- 完成门铃：`scripts/setup-notify.sh`（Linear 或 Slack 二选一，见 [grok-bot-notify.md](grok-bot-notify.md)）
 - Orca.app 必须开着
 
 ---
